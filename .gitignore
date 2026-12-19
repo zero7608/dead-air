@@ -1,0 +1,13 @@
+# Signing key and its password: never commit
+android/release.keystore
+android/keystore.properties
+*.keystore
+*.jks
+# Build output
+android/build/
+android/out/
+# Local scratch
+output
+node_modules/
+__pycache__/
+*.pyc

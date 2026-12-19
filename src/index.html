@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101018">
+<title>DEAD AIR — a murder mystery, live on air</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" href="assets/items/mic.png">
+</head>
+<body>
+<div id="frame">
+  <canvas id="game" width="640" height="400"></canvas>
+  <div id="hud">
+    <div id="verbs"></div>
+    <div id="inv"></div>
+    <div id="side">
+      <div id="charname"></div>
+      <div class="sidebtns"><button id="btn-switch" title="Switch character">SWITCH</button><button id="btn-notes" title="Case notebook (N)">NOTES</button><button id="btn-mute" title="Sound on/off (M)">MUTE</button><button id="btn-full" title="Full screen">FULL</button></div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <div id="notes" class="hidden"><div id="notes-inner"><button id="notes-close">CLOSE</button><div id="notes-body"></div></div></div>
+  <div id="dialogue" class="hidden">
+    <div id="speaker"></div>
+    <div id="text"></div>
+    <div id="choices"></div>
+    <div id="continue">&#9660; <span class="m">click</span><span class="t">tap</span><span class="v">press A</span></div>
+  </div>
+  <div id="rotate" class="overlay hidden">
+    <div class="phone"></div>
+    <p class="tag">DEAD AIR plays sideways.<br>Turn your phone to landscape.</p>
+    <div class="btns"><button id="btn-rotate-ok">Play anyway</button></div>
+  </div>
+  <div id="title" class="overlay">
+    <h1>DEAD AIR</h1>
+    <p class="tag">Static Falls, 1953. Your favorite radio star is dead,<br>and his last joke is stuck on every dial in town.</p>
+    <div class="btns">
+      <button id="btn-new">New Game</button>
+      <button id="btn-continue">Continue</button>
+    </div>
+    <p class="tvhelp">Stick or D-pad: move the pointer.  A or Select: act.  B or Back: menu.<br>L1/R1 or rewind/fast-forward: jump between things.  X or play/pause: change verb.  Y or menu: notebook.</p>
+    <p class="credit">Office furniture by Croomfolk (OGA-BY 3.0). Bottle icon by ARoachIFoundOnMyPillow (CC0). Full credits: <a href="ATTRIBUTION.md" target="_blank">ATTRIBUTION.md</a>.</p>
+  </div>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/tv.js"></script>
+</body>
+</html>

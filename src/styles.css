@@ -1,0 +1,94 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { background:#101018; height:100%; overflow:hidden; touch-action:manipulation; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; }
+body { display:flex; align-items:center; justify-content:center; font-family:monospace; }
+#frame { position:relative; display:inline-flex; flex-direction:column; align-items:stretch; }
+#game { display:block; image-rendering:pixelated; image-rendering:crisp-edges; background:#000; }
+#hud { position:static; width:100%; height:56px;
+  background:#1c2030; border:2px solid #3a4060; display:flex; align-items:center; gap:8px; padding:0 8px; }
+#verbs { display:flex; gap:6px; }
+#verbs button { width:52px; height:44px; background:#2a3050; border:2px solid #4a5580;
+  color:#cfe0ff; font-size:10px; cursor:pointer; image-rendering:pixelated; }
+#verbs button.active { background:#c8a020; color:#101018; border-color:#ffe080; }
+#inv { flex:1; display:flex; gap:4px; }
+#inv { flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; align-items:center; }
+#inv .slot { flex:0 0 36px; width:36px; height:36px; background:#181c2c; border:1px solid #3a4060; color:#8892b0; font-size:9px; overflow:hidden; cursor:pointer; }
+#inv .slot:hover { border-color:#c8a020; }
+#inv .slot img { width:100%; height:100%; image-rendering:pixelated; cursor:pointer; }
+#side { display:flex; flex-direction:column; align-items:flex-end; gap:4px; min-width:130px; }
+#charname { color:#c8a020; font-size:12px; text-align:right; }
+.sidebtns { display:flex; gap:4px; }
+.sidebtns button { background:#2a3050; border:2px solid #4a5580; color:#cfe0ff; font-family:monospace; font-size:11px; padding:3px 8px; cursor:pointer; }
+.sidebtns button.flash { background:#c8a020; color:#101018; border-color:#ffe080; }
+#btn-switch { display:none; border-color:#c8a020; color:#ffd24a; }
+#toast { display:none; position:absolute; top:8px; left:50%; transform:translateX(-50%); background:#c8a020; color:#101018;
+  padding:6px 14px; font-size:13px; border:2px solid #7a5a10; z-index:50; pointer-events:none; }
+#notes { position:absolute; inset:0; background:rgba(5,6,12,.88); z-index:40; display:flex; align-items:center; justify-content:center; }
+#notes.hidden { display:none; }
+#notes-inner { position:relative; width:86%; max-height:86%; overflow:auto; background:#f3e9cf; color:#2a2218;
+  border:3px solid #8a6a30; padding:16px 22px; font-family:'Courier New',monospace; box-shadow:6px 6px 0 #000; }
+#notes-inner h2 { font-size:15px; margin:6px 0; color:#7a1f1f; letter-spacing:1px; }
+#notes-inner ul { list-style:none; margin:0 0 10px 0; }
+#notes-inner li { font-size:13px; line-height:1.45; margin:3px 0; }
+#notes-inner li.done { color:#6a6250; text-decoration:line-through; }
+#notes-close { position:sticky; float:right; top:0; background:#7a1f1f; color:#f3e9cf; border:none; padding:4px 10px; cursor:pointer; font-family:monospace; }
+#dialogue { position:absolute; left:16px; right:16px; bottom:16px; min-height:84px;
+  background:rgba(12,14,24,.92); border:2px solid #c8a020; padding:10px 12px; color:#e8e4d8; cursor:pointer; }
+#dialogue.hidden { display:none; }
+#speaker { color:#ffd24a; font-size:13px; margin-bottom:4px; letter-spacing:1px; }
+#text { font-size:14px; line-height:1.45; min-height:40px; white-space:pre-wrap; }
+#choices { margin-top:6px; display:none; }
+#choices button { display:block; width:100%; text-align:left; background:none; border:none;
+  color:#8fd0ff; font-family:monospace; font-size:14px; padding:3px 0; cursor:pointer; }
+#choices button:hover { color:#fff; background:#223; }
+#continue { position:absolute; right:12px; bottom:6px; font-size:11px; color:#8892b0; }
+.overlay { position:absolute; inset:0; background:#0a0c14; color:#e8e4d8;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center; }
+.overlay.hidden { display:none; }
+.overlay h1 { font-size:64px; color:#ffd24a; letter-spacing:8px; text-shadow:4px 4px 0 #7a1f1f; }
+.overlay .tag { font-size:15px; line-height:1.6; color:#aab2cc; }
+.overlay .btns { display:flex; gap:16px; }
+.overlay button { background:#2a3050; border:2px solid #c8a020; color:#ffd24a;
+  font-family:monospace; font-size:16px; padding:10px 26px; cursor:pointer; }
+.overlay button:hover { background:#c8a020; color:#101018; }
+.overlay .credit { font-size:11px; color:#556; }
+/* ---------- phones and tablets ---------- */
+#btn-full { display:none; }
+.fs-ok #btn-full { display:block; }
+#rotate { z-index:80; }
+#rotate .phone { width:46px; height:76px; border:4px solid #ffd24a; border-radius:8px; animation:tilt 2.4s ease-in-out infinite; }
+@keyframes tilt { 0%,30% { transform:rotate(0); } 60%,100% { transform:rotate(-90deg); } }
+@media (max-width: 700px), (max-height: 500px) {
+  #hud { height:auto; min-height:44px; flex-wrap:wrap; gap:4px; padding:3px 4px; border-width:1px; }
+  #verbs { gap:3px; }
+  #verbs button { width:44px; height:36px; font-size:9px; border-width:1px; }
+  #inv .slot { flex-basis:34px; width:34px; height:34px; }
+  #side { min-width:0; gap:2px; }
+  #charname { font-size:10px; }
+  .sidebtns button { font-size:10px; padding:4px 6px; }
+  #dialogue { left:6px; right:6px; bottom:6px; min-height:0; padding:6px 8px; }
+  #speaker { font-size:11px; margin-bottom:2px; }
+  #text { font-size:12px; line-height:1.35; min-height:0; }
+  #choices button { font-size:12px; padding:5px 0; }
+  #continue { font-size:10px; bottom:3px; }
+  #toast { font-size:11px; padding:4px 10px; top:4px; }
+  .overlay { gap:10px; padding:8px; }
+  .overlay h1 { font-size:36px; letter-spacing:4px; text-shadow:3px 3px 0 #7a1f1f; }
+  .overlay .tag { font-size:12px; line-height:1.45; }
+  .overlay button { font-size:14px; padding:8px 18px; }
+  .overlay .credit { font-size:9px; }
+  #notes-inner { width:96%; max-height:94%; padding:10px 12px; }
+  #notes-inner li { font-size:12px; }
+}
+#continue .t { display:none; }
+body.touch #continue .t { display:inline; }
+body.touch #continue .m { display:none; }
+
+/* TV: a pointer moved by a remote or a controller (js/tv.js) */
+#tvcursor { position:fixed; left:0; top:0; z-index:1000; pointer-events:none; filter:drop-shadow(1px 2px 0 rgba(0,0,0,.6)); }
+#continue .v, .tvhelp { display:none; }
+body.tv #continue .m, body.tv #continue .t { display:none; }
+body.tv #continue .v { display:inline; }
+body.tv .tvhelp { display:block; color:#9aa4c4; font-family:monospace; font-size:12px; line-height:1.6; margin-top:14px; text-align:center; }
+body.tv #btn-full, body.tv #rotate { display:none !important; }
+body.tv { cursor:none; }
+.tvhover { outline:2px solid #f0d060; outline-offset:1px; }

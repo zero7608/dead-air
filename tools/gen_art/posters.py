@@ -406,8 +406,8 @@ def moose_head(cv, cx, top):
              y + 51 + 4 * math.sin(a * math.pi / 5 - math.pi / 2) * (1 if a % 2 == 0 else 0.45)) for a in range(10)]
     cv.poly(star, GOLD, outline=darker(AMBER, 0.5))
     # name plate on the shield's point
-    cv.box(cx - 14, y + 56, 28, 7, AMBER, out=INK)
-    tiny(cv, cx, y + 59, 'DEPUTY', INK)
+    cv.box(cx - 14, y + 58, 28, 7, AMBER, out=INK)
+    tiny(cv, cx, y + 61, 'DEPUTY', INK)
 
 
 # ================================================================ v5 art pass: portraits
@@ -730,7 +730,8 @@ def jingle_draft(cv, x, y, w, h, title, kind):
     card(cv, x, y, w, h, PAPER)
     cv.text(x + w // 2, y + 6, title, RED, size=6, anchor='mm', maxw=w - 6)
     import random
-    rnd = random.Random(hash(title) & 0xffff)
+    import zlib
+    rnd = random.Random(zlib.crc32(title.encode()))   # hash() is randomized per run; crc32 keeps builds repeatable
     for s, sy in enumerate((y + 13, y + 28)):
         for k in range(5):
             cv.hline(x + 3, sy + k * 2, w - 6, hexc('#b5ab95'))
@@ -772,7 +773,7 @@ def ratings_chart(cv, x=318, y=46, w=86, h=64):
     for i, t in enumerate(('30', '20', '10')):
         tiny(cv, x + 7, y + 17 + i * 13, t, GRAY)
     for i, t in enumerate(('JAN', 'APR', 'JUL')):
-        tiny(cv, x + 22 + i * 24, y + h - 4, t, GRAY)
+        tiny(cv, x + 21 + i * 18, y + h - 4, t, GRAY)   # JUL stays left of the line's exit
     pts = [(x + 15, y + 18), (x + 23, y + 17), (x + 31, y + 22), (x + 39, y + 24), (x + 47, y + 33), (x + 55, y + 40),
            (x + 63, y + 52), (x + 71, y + h)]
     cv.line(pts, RED, width=2)

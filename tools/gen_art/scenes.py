@@ -604,7 +604,7 @@ def catwalk():
     for y in range(300, 400, 14):
         cv.hline(40, y, 40, hexc('#94b0c2'))
     cv.vline(40, 290, 110, hexc('#94b0c2')); cv.vline(80, 290, 110, hexc('#94b0c2'))
-    cv.text(60, 288, 'DOWN', hexc('#f0d060'), size=7, anchor='mm')
+    cv.plaque(60, 283, 'DOWN', hexc('#f0d060'), hexc('#1a1c2c'), size=7, pad=2, out=hexc('#566c86'))
     # sign
     cv.box(470, 214, 110, 18, hexc('#f0d060'), out=INK)
     cv.text(525, 223, 'NO HORSEPLAY', INK, size=8, anchor='mm')
@@ -725,12 +725,17 @@ def transmitter():
     cv.text(524, 168, 'HIGH VOLTAGE', INK, size=6, anchor='mm', maxw=60)
     cv.box(530, 226, 8, 12, hexc('#94b0c2'))   # padlock
     # chain-link fence
+    # (it runs behind the transmitter cabinet, 258-402, so it never crosses the nameplate)
+    behind = lambda x0, x1: x1 > 256 and x0 < 404
     for x in range(0, 640, 8):
+        if behind(x, x + 8):
+            continue
         cv.line([(x, 250), (x + 8, 290)], hexc('#333c57'))
         cv.line([(x + 8, 250), (x, 290)], hexc('#333c57'))
     for x in range(0, 640, 80):
-        cv.rect(x, 246, 3, 48, hexc('#566c86'))
-    cv.hline(0, 250, 640, hexc('#566c86'))
+        if not behind(x, x + 3):
+            cv.rect(x, 246, 3, 48, hexc('#566c86'))
+    cv.hline(0, 250, 256, hexc('#566c86')); cv.hline(404, 250, 236, hexc('#566c86'))
     # gate on the left
     cv.box(16, 226, 54, 74, hexc('#333c57'), out=INK)
     cv.text(43, 214, 'TO TOWN', hexc('#f0d060'), size=7, anchor='mm')

@@ -98,7 +98,7 @@ def diner():
 
     # Bill's booth by the window (booth 470,180,100,126)
     window_night(cv, 476, 60, 100, 80, hexc('#155263'), moon=False, seed=77)
-    cv.text(526, 152, 'SUNNY SIDE', hexc('#f07a5a'), size=8, anchor='mm')   
+    cv.plaque(526, 158, 'SUNNY SIDE', hexc('#f07a5a'), hexc('#1a1c2c'), size=7, pad=2)   
     cv.box(470, 226, 18, F - 226, RED_, out=INK)                        # bench backs
     cv.box(560, 226, 18, F - 226, RED_, out=INK)
     cv.box(490, 250, 66, 8, hexc('#f4f4f4'), out=INK)                   # table

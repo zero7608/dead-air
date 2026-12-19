@@ -115,7 +115,7 @@ def backstage2():
     for x in range(0, 640, 22):
         cv.vline(x, 12, 18, hexc('#566c86'))
     cv.hline(0, 12, 640, hexc('#94b0c2')); cv.hline(0, 30, 640, hexc('#566c86'))
-    cv.text(470, 22, 'CATWALK', hexc('#566c86'), size=8, anchor='mm')
+    cv.plaque(470, 21, 'CATWALK', hexc('#94b0c2'), hexc('#1a1c2c'), size=7, pad=2, out=hexc('#566c86'))
 
     # staircase rising to the Studio B landing (stairs 96,160,190,145 / to_studio_b 296,68,62,84)
     steps = 9
@@ -134,7 +134,8 @@ def backstage2():
     cv.rect(x1 + 6, ytop + 6, 6, F - ytop - 6, hexc('#2a160e'))
     door(cv, 300, 76, 52, ytop - 76, hexc('#3b2014'), glass=hexc('#f0d060'), label='STUDIO B', label_col=INK, label_size=6)
     cv.text(326, 64, "CAPT. ZOOM", hexc('#f0d060'), size=7, anchor='mm')
-    cv.text(150, F - 8, 'MIND THE STEP', hexc('#f0d060'), size=7, anchor='mm')
+    # warning sign screwed to the side of the staircase, clear of the treads
+    cv.plaque(232, F - 30, 'MIND THE STEP', hexc('#f0d060'), hexc('#3b2014'), size=7, pad=3, out=hexc('#d8a030'))
     # the glint in the gap under the third step
     gx, gy = int(x0 + 2 * sw + 10), int(F - 2 * sh - 2)
     cv.px(gx, gy, hexc('#fff1b0')); cv.px(gx + 1, gy, hexc('#f0d060'))
@@ -269,7 +270,7 @@ def coroner():
         for j in range(4):
             cv.box(68 + i * 38, 166 + j * 34, 28, 28, hexc('#566c86'), out=INK)
             cv.rect(78 + i * 38, 176 + j * 34, 8, 3, hexc('#b5ab95'))
-    cv.text(102, 152, 'FILES', INK, size=7, anchor='mm')
+    cv.plaque(102, 153, 'FILES', INK, hexc('#b5ab95'), size=6, pad=2)
     # poster
     PO.safety_first(cv, 170, 60, 120, 58)
     # desk (graves stands behind it at ~330)
@@ -435,7 +436,7 @@ def archive():
     cv.text(210, 77, 'TRANSCRIPTIONS 1947-53', INK, size=7, anchor='mm')
     # gap in the 6 PM row
     cv.rect(220, 200, 14, 40, hexc('#07070c'))
-    cv.text(227, 196, '6PM', hexc('#f0d060'), size=5, anchor='mm')
+    cv.plaque(227, 195, '6PM', INK, hexc('#f0d060'), size=5, pad=1)
     # playback desk (turntable 350,226,90,40)
     table(cv, 340, 262, 130, 44, hexc('#5e3622'))
     cv.box(352, 240, 84, 22, hexc('#333c57'))
